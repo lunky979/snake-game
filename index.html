@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>贪吃蛇游戏</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>贪吃蛇游戏</h1>
+        <div class="game-info">
+            <div class="score">分数: <span id="score">0</span></div>
+            <div class="level">等级: <span id="level">1</span></div>
+            <button id="add100Btn" class="btn add-level-btn">+100 等级</button>
+        </div>
+        <canvas id="gameCanvas" width="400" height="400"></canvas>
+        <div class="controls">
+            <button id="startBtn" class="btn">开始游戏</button>
+            <button id="pauseBtn" class="btn" disabled>暂停</button>
+            <button id="restartBtn" class="btn" disabled>重新开始</button>
+        </div>
+        <div class="instructions">
+            <p>使用方向键控制蛇的移动，或者点击屏幕上的方向按钮</p>
+            <div class="direction-buttons">
+                <button class="dir-btn" data-direction="up">↑</button>
+                <div class="dir-row">
+                    <button class="dir-btn" data-direction="left">←</button>
+                    <button class="dir-btn" data-direction="down">↓</button>
+                    <button class="dir-btn" data-direction="right">→</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+    <script src="addLevel.js"></script>
+    <script>
+        // Add event listener to the +100 level button
+        document.getElementById('add100Btn').addEventListener('click', function() {
+            const levelElement = document.getElementById('level');
+            if (levelElement) {
+                const currentLevel = parseInt(levelElement.textContent);
+                const newLevel = currentLevel + 100;
+                levelElement.textContent = newLevel;
+                console.log(`Level increased from ${currentLevel} to ${newLevel}`);
+            }
+        });
+    </script>
+</body>
+</html>
